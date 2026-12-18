@@ -1,4 +1,6 @@
-# Masa forestal · Módulo de análisis
+# Calculadora de masa forestal · PROBOSQUE
+
+Módulo de análisis de masa forestal del Estado de México para el sistema PROBOSQUE. Proviene de la carpeta `masa-forestal/` de [ProBosque_Sistema_Apoyos](https://github.com/angelmvp/ProBosque_Sistema_Apoyos), con su historial; aquí está en la raíz del repositorio.
 
 Entrega del Sprint 3: las cinco historias de usuario del módulo (HU-MAF-01 a HU-MAF-05, según `MasaForestal_Modulo_v1.3.xlsx`) por municipio o para todo el Estado de México. La interfaz utiliza únicamente datos reales.
 
@@ -35,7 +37,7 @@ Este módulo es independiente del portal de apoyos. Sirve su propia interfaz HTM
 
 ## Ejecutar con Docker
 
-Desde la raíz del repositorio, `docker compose up --build -d` arranca el módulo junto con el portal (servicio `masa-forestal`, http://127.0.0.1:4173/); no hace falta Python ni `.venv`. Para levantar solo este módulo: `docker compose up --build -d masa-forestal`. La base SQLite y las cachés quedan en el volumen `datos_masa`, separadas de las de una ejecución sin Docker (`data/servidor/`). El `.env` de CDSE de esta carpeta se lee igual.
+Desde la carpeta del repositorio, `docker compose up --build -d` arranca la calculadora en http://127.0.0.1:4173/; no hace falta Python ni `.venv`. Detenla con `docker compose down`. La base SQLite y las cachés quedan en el volumen `datos_masa`, separadas de las de una ejecución sin Docker (`data/servidor/`). El `.env` de CDSE de esta carpeta se lee igual.
 
 No lo ejecutes con Docker y a mano a la vez: ambos usan el puerto 4173.
 
@@ -43,12 +45,11 @@ No lo ejecutes con Docker y a mano a la vez: ambos usan el puerto 4173.
 
 Requisitos: Git y Python **3.12** de [python.org](https://www.python.org/downloads/). Internet se necesita para descargar el proyecto, instalar las dependencias y actualizar CDSE.
 
-Clona la rama y entra al módulo:
+Clona el repositorio y crea el entorno:
 
 ```powershell
-git clone --branch masa-forestal-v6 --single-branch https://github.com/angelmvp/ProBosque_Sistema_Apoyos.git
-cd ProBosque_Sistema_Apoyos
-cd masa-forestal
+git clone https://github.com/Adalberto0611/Calculadora-Masa.git
+cd Calculadora-Masa
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
 ```
@@ -63,15 +64,7 @@ Abre **http://127.0.0.1:4173/**. Mantén la terminal abierta y detén el servido
 
 También puedes ejecutar `./iniciar-web.ps1` después de crear el entorno. Si PowerShell bloquea el script, utiliza el comando directo de Python anterior; no necesitas cambiar la política de ejecución.
 
-Si ya tienes una copia, guarda tus cambios locales y ejecuta estos comandos desde la carpeta del repositorio. El primero permite descargar la rama nueva incluso si clonaste únicamente una rama anterior.
-
-```powershell
-git remote set-branches --add origin masa-forestal-v6
-git fetch origin masa-forestal-v6
-git switch masa-forestal-v6
-git pull --ff-only origin masa-forestal-v6
-cd masa-forestal
-```
+Si ya tienes una copia, guarda tus cambios locales y actualízala con `git pull` desde la carpeta del repositorio.
 
 Después sigue la instalación del entorno si aún no lo tienes.
 
@@ -91,7 +84,7 @@ La primera ejecución crea una base SQLite y cachés locales en `data/servidor/`
 
 ## macOS y Linux
 
-Con Python 3.12 instalado, desde la carpeta `masa-forestal`:
+Con Python 3.12 instalado, desde la carpeta del repositorio:
 
 ```sh
 python3.12 -m venv .venv
@@ -115,7 +108,7 @@ Fuentes: [Proyecto MapBiomas México](https://mexico.mapbiomas.org/) (Colección
 
 ## Comprobaciones
 
-Desde `masa-forestal`, con el entorno instalado:
+Desde la carpeta del repositorio, con el entorno instalado:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -q

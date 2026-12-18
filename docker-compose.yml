@@ -1,0 +1,19 @@
+# Calculadora de masa forestal con Docker: no hace falta instalar Python ni crear .venv.
+#   docker compose up --build -d     → http://127.0.0.1:4173/
+name: calculadora-masa
+
+services:
+  masa-forestal:
+    build: .
+    # El servidor solo admite Host 127.0.0.1/localhost: el puerto se publica únicamente en esta computadora.
+    ports:
+      - "127.0.0.1:4173:4173"
+    volumes:
+      - .:/app
+      # SQLite y cachés en un volumen: SQLite (WAL) no es confiable sobre carpetas de Windows.
+      - datos_masa:/app/data/servidor
+    init: true
+    stop_signal: SIGINT
+
+volumes:
+  datos_masa:
